@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የክርስትና ጥሪ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;700&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Noto Serif Ethiopic', serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); 
+            color: #1e3a8a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(30, 58, 138, 0.15);
+            padding: 30px;
+            max-width: 400px;
+            text-align: center;
+            border: 3px solid #7dd3fc;
+            margin: 20px;
+        }
+
+        /* የ 4ቱ ፎቶዎች ማቀናበሪያ (Grid) */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-photo {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #38bdf8;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #0f172a;
+            margin-bottom: 5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .bible-verse {
+            font-size: 13px;
+            font-style: italic;
+            color: #64748b;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .guest-name {
+            font-size: 22px;
+            color: #0284c7;
+            font-weight: bold;
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 2px dashed #bae6fd;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+
+        .details {
+            background-color: #f0f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 1px solid #bae6fd;
+            text-align: left;
+            padding-left: 25px;
+        }
+
+        .details p {
+            margin: 8px 0;
+            font-weight: bold;
+            color: #0f172a;
+            font-size: 15px;
+        }
+
+        .icon {
+            margin-right: 8px;
+            display: inline-block;
+            width: 20px;
+        }
+
+        .host-name {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #475569;
+            font-weight: bold;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <!-- 2ቱ ፎቶዎች ( baby3.jpg, baby4.jpg) -->
+        <div class="photo-gallery">
+            ="this.style.display='none'">
+            <img src="baby3.jpg" alt="ፎቶ 3" class="gallery-photo" onerror="this.style.display='none'">
+            <img src="baby4.jpg" alt="ፎቶ 4" class="gallery-photo" onerror="this.style.display='none'">
+        </div>
+        
+        <h1>ክርስትና</h1>
+        <div class="bible-verse">"ሰው ከውሃና ከመንፈስ ካልተወለደ በቀር ወደ እግዚአብሔር መንግሥት ሊገባ አይችልም።"
+ <br>(የዮሐንስ ወንጌል 3:5)</div>
+        
+        <div class="guest-name">
+            ለ <span id="guestNameDisplay">የተከበሩ እንግዳ</span> እና ቤተሰብ
+        </div>
+
+        <p>የልጃችንን <b>የህፃን ቤቢ ምኞቴን</b> የክርስትና በዓል ምክንያት በማድረግ በእለቱ ባዘጋጀነው የምሳ ፕሮግራም ላይ ተገኝተው የደስታችን ተካፋይ እንዲሆኑ በክብር ጠርተንዎታል።</p>
+
+        <div class="details">
+            <p><span class="icon">📅</span> ቀን፡ ግንቦት 19/2018 ዓ.ም</p>
+            <p><span class="icon">🕒</span> ሰዓት፡ ከቀኑ 7:00 ጀምሮ</p>
+            <p><span class="icon">📍</span> ቦታ፡ አያት 49</p>
+        </div>
+
+        <div class="host-name">
+            ጠሪ አክባሪዎ፦ ምኞቴ ታደገ እና ቤተልሄም አጥናው
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('nm');
+        
+        if (guestName) {
+            document.getElementById('guestNameDisplay').innerText = guestName;
+        }
+    </script>
+
+</body>
+</html>
